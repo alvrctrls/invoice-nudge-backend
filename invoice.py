@@ -15,7 +15,7 @@ class Invoice:
 
     @amount.setter
     def amount(self, value):
-        if not isinstance(value, (int, float)) or value <= 0:
+        if type(value) not in (int, float) or value <= 0:
             raise ValueError("Amount must be a positive number.")
         self.__amount = value
 
