@@ -25,6 +25,6 @@ class Invoice:
 
     @status.setter
     def status(self, value):
-        if value not in Invoice.VALID_STATUSES:
+        if value not in Invoice.valid_status:
             raise ValueError("Status must be Draft, Sent, Overdue, or Paid.")
         self.__status = value
