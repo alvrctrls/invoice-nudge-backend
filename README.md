@@ -1,7 +1,7 @@
 # InvoiceNudge (OOP Backend)
 A command-line invoice tracking backend built with Python Object-Oriented Programming. Freelancers and small businesses can manage clients, link services, track invoice stages (`Draft`, `Sent`, `Overdue`, `Paid`), calculate unpaid balances, and export records to `db.json`.
 
-# Design
+# Design to show relationship
 
 ![Invoice OOP Diagram](invoiceoop.png)
 
