@@ -3,7 +3,7 @@ A command-line invoice tracking backend built with Python Object-Oriented Progra
 
 # Design
 
-![alt text](image.png)
+![Invoice OOP Diagram](invoiceoop.png)
 
 ## OOP Concepts:
 
