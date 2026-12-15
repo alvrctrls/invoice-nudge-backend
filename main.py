@@ -1,3 +1,4 @@
+import json
 from client import Client
 from invoice import Invoice
 from draft_invoice import DraftInvoice
@@ -25,6 +26,40 @@ def pick_service():
         print(f"{i}. {s.name} (${s.rate})")
     choice = int(input("Select service number: ")) - 1
     return Service.all_services[choice]
+
+def save_data():
+    clients_data = []
+    for c in Client.all_clients:
+        clients_data.append({"name": c.name, "email": c.email})
+
+    services_data = []
+    for s in Service.all_services:
+        services_data.append({"name": s.name, "rate": s.rate})
+
+    links_data = []
+    for cs in ClientService.all_client_services:
+        links_data.append({
+            "client_email": cs.client.email,
+            "service_name": cs.service.name
+        })
+
+    invoices_data = []
+    for inv in Invoice.all_invoices:
+        invoices_data.append({
+            "client_email": inv.client.email,
+            "amount": inv.amount,
+            "status": inv.status
+        })
+
+    data = {
+        "clients": clients_data,
+        "services": services_data,
+        "client_services": links_data,
+        "invoices": invoices_data
+    }
+
+    with open("db.json", "w") as file:
+        json.dump(data, file, indent=4)
 
 
 def main():
@@ -109,7 +144,8 @@ def main():
                         print(f"- {s.name} (${s.rate})")
 
             elif choice == "9":
-                print("Goodbye!")
+                save_data()
+                print("Goodbye!, data sabed to db.json")
                 break
 
             else:
