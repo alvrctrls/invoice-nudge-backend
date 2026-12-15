@@ -27,3 +27,97 @@ def pick_service():
     return Service.all_services[choice]
 
 
+def main():
+    manager = InvoiceManager()
+
+    while True:
+        print("\nInvoiceNudge CLI\n")
+        print("1. Add Client")
+        print("2. Add Service")
+        print("3. Link Service to Client")
+        print("4. Create Invoice")
+        print("5. Update Invoice Status")
+        print("6. Filter Invoices by Stage")
+        print("7. View Total Unpaid Balance")
+        print("8. View Client Services")
+        print("9. Exit")
+
+        choice = input("Choose an option: ").strip()
+
+        try:
+            if choice == "1":
+                name = input("Client name: ")
+                email = input("Client email: ")
+                Client(name, email)
+                print(f"Client '{name}' created.")
+
+            elif choice == "2":
+                name = input("Service name: ")
+                rate = float(input("Service rate: "))
+                Service(name, rate)
+                print(f"Service '{name}' created.")
+
+            elif choice == "3":
+                client = pick_client()
+                service = pick_service()
+                if client and service:
+                    ClientService(client, service)
+                    print(f"Linked '{service.name}' to '{client.name}'.")
+
+            elif choice == "4":
+                client = pick_client()
+                if client:
+                    amount = float(input("Invoice amount: "))
+                    status = input("Status (Draft / Sent / Overdue / Paid): ").strip()
+                    if status == "Draft":
+                        DraftInvoice(client, amount)
+                    elif status == "Paid":
+                        PaidInvoice(client, amount)
+                    else:
+                        Invoice(client, amount, status)
+                    print("Invoice created.")
+
+            elif choice == "5":
+                if not Invoice.all_invoices:
+                    print("No invoices available.")
+                    continue
+                for i, inv in enumerate(Invoice.all_invoices, start=1):
+                    print(f"{i}. {inv.client.name} - ${inv.amount} [{inv.status}]")
+                idx = int(input("Select invoice number: ")) - 1
+                new_status = input("New status (Draft / Sent / Overdue / Paid): ").strip()
+                Invoice.all_invoices[idx].status = new_status
+                print("Status updated.")
+
+            elif choice == "6":
+                stage = input("Stage to filter (Draft / Sent / Overdue / Paid): ").strip()
+                matches = manager.filter_by_stage(stage)
+                if not matches:
+                    print(f"No invoices in '{stage}'.")
+                for inv in matches:
+                    print(f"- {inv.client.name}: ${inv.amount} [{inv.status}]")
+
+            elif choice == "7":
+                print(f"Total Unpaid Balance: ${manager.total_unpaid_balance()}")
+
+            elif choice == "8":
+                client = pick_client()
+                if client:
+                    services = client.services()
+                    if not services:
+                        print(f"{client.name} has no services linked.")
+                    for s in services:
+                        print(f"- {s.name} (${s.rate})")
+
+            elif choice == "9":
+                print("Goodbye!")
+                break
+
+            else:
+                print("Invalid option. Try 1-9.")
+
+        except (ValueError, IndexError) as error:
+            print(f"Error: {error}")
+
+
+if __name__ == "__main__":
+    main()
