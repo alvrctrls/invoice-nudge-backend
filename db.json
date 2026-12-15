@@ -1,0 +1,11 @@
+{
+    "clients": [
+        {
+            "name": "Alvar",
+            "email": "alvar@gmail.com"
+        }
+    ],
+    "services": [],
+    "client_services": [],
+    "invoices": []
+}
