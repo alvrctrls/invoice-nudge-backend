@@ -1,11 +1,24 @@
 {
     "clients": [
         {
+            "name": "Dangote ",
+            "email": "dangote@gmail.com"
+        },
+        {
             "name": "Alvar",
             "email": "alvar@gmail.com"
         }
     ],
-    "services": [],
+    "services": [
+        {
+            "name": "ui design",
+            "rate": 450.0
+        },
+        {
+            "name": "backend api",
+            "rate": 600.0
+        }
+    ],
     "client_services": [],
     "invoices": []
 }

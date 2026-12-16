@@ -61,6 +61,49 @@ def save_data():
     with open("db.json", "w") as file:
         json.dump(data, file, indent=4)
 
+def find_client_by_email(email):
+    for c in Client.all_clients:
+        if c.email == email:
+            return c
+    return None
+
+
+def find_service_by_name(name):
+    for s in Service.all_services:
+        if s.name == name:
+            return s
+    return None
+
+
+def load_data():
+    try:
+        with open("db.json", "r") as file:
+            data = json.load(file)
+    except FileNotFoundError:
+        return
+
+    for c in data["clients"]:
+        Client(c["name"], c["email"])
+
+    for s in data["services"]:
+        Service(s["name"], s["rate"])
+
+    for cs in data["client_services"]:
+        client = find_client_by_email(cs["client_email"])
+        service = find_service_by_name(cs["service_name"])
+        if client and service:
+            ClientService(client, service)
+
+    for inv in data["invoices"]:
+        client = find_client_by_email(inv["client_email"])
+        if client:
+            if inv["status"] == "Draft":
+                DraftInvoice(client, inv["amount"])
+            elif inv["status"] == "Paid":
+                PaidInvoice(client, inv["amount"])
+            else:
+                Invoice(client, inv["amount"], inv["status"])
+
 
 def main():
     manager = InvoiceManager()
