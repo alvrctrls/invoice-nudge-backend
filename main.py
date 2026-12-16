@@ -188,7 +188,7 @@ def main():
 
             elif choice == "9":
                 save_data()
-                print("Goodbye!, data sabed to db.json")
+                print("Goodbye, data saved")
                 break
 
             else:
