@@ -106,6 +106,7 @@ def load_data():
 
 
 def main():
+    load_data()
     manager = InvoiceManager()
 
     while True:
